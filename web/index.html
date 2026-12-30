@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f7f6" />
+    <title>混合检索实验室</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="混合检索实验室首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>混合检索实验室</span>
+      </a>
+      <div class="topbar-actions">
+        <p id="engineStatus" class="engine-status" role="status" aria-live="polite">正在载入示例索引…</p>
+        <button class="quiet-button" id="importSnapshotButton" type="button">导入快照</button>
+        <input id="snapshotFile" type="file" accept=".json,application/json" hidden />
+        <button class="quiet-button" id="exportSnapshotButton" type="button" disabled>导出快照</button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <h1 id="pageTitle">MoonBit 混合检索</h1>
+        <p>对比同一问题的三种排序，挑选带来源的 RAG 片段。</p>
+      </section>
+
+      <section class="search-workspace" aria-labelledby="queryHeading">
+        <div class="section-heading">
+          <h2 id="queryHeading">检索问题</h2>
+          <span id="querySource" class="field-note">等待示例索引</span>
+        </div>
+        <form id="searchForm">
+          <label class="field-label" for="queryInput">输入问题</label>
+          <textarea id="queryInput" name="query" rows="2" placeholder="输入一个问题，或从示例中选择…" disabled></textarea>
+
+          <div class="form-row form-row-selects">
+            <div class="field-group">
+              <label class="field-label" for="presetSelect">问题样例</label>
+              <select id="presetSelect" disabled>
+                <option value="custom">自由输入</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="topicFilter">主题筛选</label>
+              <select id="topicFilter" disabled>
+                <option value="">全部主题</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="mode-fieldset">
+            <legend class="field-label">检索路径</legend>
+            <div class="segmented-control" role="radiogroup" aria-label="检索路径">
+              <label class="segment-option">
+                <input type="radio" name="mode" value="compare" checked />
+                <span>三路对照</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="mode" value="bm25" />
+                <span>BM25</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="mode" value="vector" />
+                <span>向量</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="mode" value="hybrid" />
+                <span>混合</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-row tuning-row">
+            <div class="field-group weight-group">
+              <label class="field-label" for="bm25Weight">BM25 权重 <output id="bm25WeightValue">1.00</output></label>
+              <input id="bm25Weight" type="range" min="0" max="2" step="0.05" value="1" />
+            </div>
+            <div class="field-group weight-group">
+              <label class="field-label" for="vectorWeight">向量权重 <output id="vectorWeightValue">1.00</output></label>
+              <input id="vectorWeight" type="range" min="0" max="2" step="0.05" value="1" />
+            </div>
+            <div class="field-group k-group">
+              <label class="field-label" for="resultCount">返回数量 <output id="resultCountValue">5</output></label>
+              <input id="resultCount" type="range" min="1" max="10" step="1" value="5" />
+            </div>
+          </div>
+
+          <div class="embed-setting">
+            <label class="check-option" for="enableEmbed">
+              <input id="enableEmbed" type="checkbox" />
+              <span>为新问题启用本地向量模型</span>
+            </label>
+            <p id="embedHelp" class="field-note">未启用时，自由输入只运行 BM25。启用后，点击检索才会向 <code>/embed</code> 发送问题文本。</p>
+          </div>
+
+          <div class="form-actions">
+            <button id="searchButton" class="primary-button" type="submit" disabled>运行检索</button>
+            <button id="resetQueryButton" class="text-button" type="button" disabled>恢复样例问题</button>
+            <p id="runStatus" class="run-status" role="status" aria-live="polite">索引就绪后即可开始。</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-section" aria-labelledby="resultsHeading">
+        <div class="section-heading results-heading">
+          <div>
+            <h2 id="resultsHeading">结果对照</h2>
+            <p id="resultSummary" class="section-note">运行检索后，结果会按相同问题和筛选条件并列显示。</p>
+          </div>
+          <span id="resultCountSummary" class="result-count-summary"></span>
+        </div>
+        <div class="results-grid" id="resultsGrid">
+          <article class="result-lane" data-lane="bm25">
+            <div class="lane-heading"><h3>BM25</h3><span>关键词匹配</span></div>
+            <div class="result-list" id="bm25Results"><p class="empty-state">等待检索</p></div>
+          </article>
+          <article class="result-lane" data-lane="vector">
+            <div class="lane-heading"><h3>向量检索</h3><span>语义相似</span></div>
+            <div class="result-list" id="vectorResults"><p class="empty-state">等待检索</p></div>
+          </article>
+          <article class="result-lane" data-lane="hybrid">
+            <div class="lane-heading"><h3>混合检索</h3><span id="hybridWeightsLabel">BM25 1.00 · 向量 1.00</span></div>
+            <div class="result-list" id="hybridResults"><p class="empty-state">等待检索</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="context-section" aria-labelledby="contextHeading">
+        <div class="section-heading context-heading">
+          <div>
+            <h2 id="contextHeading">RAG 上下文片段</h2>
+            <p id="contextDescription" class="section-note">运行检索后，这里会整理混合结果中的片段与来源。</p>
+          </div>
+          <button id="copyContextButton" class="quiet-button" type="button" disabled>复制上下文</button>
+        </div>
+        <div id="contextOutput" class="context-output" aria-live="polite"><p class="empty-state">尚无可用片段。</p></div>
+      </section>
+
+      <footer class="page-footer">
+        <p>示例索引在当前页面内运行。仅导入文档 ID 和向量均匹配的示例快照。失败时保留原索引。</p>
+      </footer>
+    </main>
+  </body>
+</html>

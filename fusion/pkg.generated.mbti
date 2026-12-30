@@ -1,0 +1,54 @@
+// Generated file, DON'T EDIT IT
+package "sunlight87/moon_hybrid_search/fusion"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn matches_filter(Map[String, String], MetadataFilter) -> Bool
+
+pub fn rrf_fuse(Array[RankedItem], Array[RankedItem], Int32, config? : RrfConfig) -> Array[HybridHit]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct HybridHit {
+  doc_id : String
+  score : Double
+  bm25_rank : Int32?
+  vector_rank : Int32?
+  bm25_score : Double?
+  vector_score : Double?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MetadataFilter {
+  Eq(String, String)
+  NotEq(String, String)
+  In(String, Array[String])
+  HasKey(String)
+  And(Array[MetadataFilter])
+  Or(Array[MetadataFilter])
+  Not(MetadataFilter)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RankedItem {
+  doc_id : String
+  score : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RrfConfig {
+  k : Double
+  bm25_weight : Double
+  vector_weight : Double
+}
+pub fn RrfConfig::default() -> Self
+pub fn RrfConfig::new(k? : Double, bm25_weight? : Double, vector_weight? : Double) -> Self
+
+// Type aliases
+
+// Traits

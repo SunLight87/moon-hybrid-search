@@ -1,0 +1,32 @@
+// Generated file, DON'T EDIT IT
+package "sunlight87/moon_hybrid_search/tokenizer"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn is_ascii_word_char(Char) -> Bool
+
+pub fn is_cjk_char(Char) -> Bool
+
+pub fn term_frequencies(Array[String]) -> Map[String, Int32]
+
+pub fn tokenize(String, config? : TokenizerConfig) -> Array[String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct TokenizerConfig {
+  lowercase : Bool
+  enable_cjk_bigram : Bool
+  min_token_len : Int32
+  stopwords : Array[String]
+}
+pub fn TokenizerConfig::default() -> Self
+pub fn TokenizerConfig::new(lowercase? : Bool, enable_cjk_bigram? : Bool, min_token_len? : Int32, stopwords? : Array[String]) -> Self
+
+// Type aliases
+
+// Traits

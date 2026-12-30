@@ -1,0 +1,56 @@
+// Generated file, DON'T EDIT IT
+package "sunlight87/moon_hybrid_search/bm25"
+
+import {
+  "moonbitlang/core/debug",
+  "sunlight87/moon_hybrid_search/tokenizer",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Bm25Config {
+  k1 : Double
+  b : Double
+  tokenizer : @tokenizer.TokenizerConfig
+}
+pub fn Bm25Config::default() -> Self
+pub fn Bm25Config::new(k1? : Double, b? : Double, tokenizer? : @tokenizer.TokenizerConfig) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Bm25Hit {
+  doc_id : String
+  score : Double
+}
+
+pub struct Bm25Index {
+  config : Bm25Config
+  docs : Map[String, String]
+  doc_terms : Map[String, Map[String, Int32]]
+  slots : Map[String, Int32]
+  ids : Array[String]
+  lengths : Array[Int32]
+  free_slots : Array[Int32]
+  postings : Map[String, Map[Int32, Int32]]
+  mut total_doc_len : Int64
+}
+pub fn Bm25Index::avg_doc_len(Self) -> Double
+pub fn Bm25Index::clear(Self) -> Unit
+pub fn Bm25Index::config(Self) -> Bm25Config
+pub fn Bm25Index::contains(Self, String) -> Bool
+pub fn Bm25Index::doc_count(Self) -> Int32
+pub fn Bm25Index::export_documents(Self) -> Array[(String, String)]
+pub fn Bm25Index::get_text(Self, String) -> String?
+pub fn Bm25Index::new(config? : Bm25Config) -> Self
+pub fn Bm25Index::remove_document(Self, String) -> Bool
+pub fn Bm25Index::search(Self, String, Int32) -> Array[Bm25Hit]
+pub fn Bm25Index::search_where(Self, String, Int32, (String) -> Bool) -> Array[Bm25Hit]
+pub fn Bm25Index::upsert_document(Self, String, String) -> Unit
+pub fn Bm25Index::vocab_size(Self) -> Int32
+
+// Type aliases
+
+// Traits

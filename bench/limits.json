@@ -1,0 +1,13 @@
+{
+  "count": 10000,
+  "buildMs": 6000,
+  "searchMiB": 160,
+  "afterSnapshotMiB": 512,
+  "p95Ms": {
+    "bm25": 50,
+    "vector": 40,
+    "hybrid": 100,
+    "filteredVector": 30,
+    "filteredHybrid": 80
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "documents": [
+    {
+      "id": "D01",
+      "text": "小林习惯喝不加糖的燕麦拿铁，下午四点后只喝热水。",
+      "metadata": {
+        "topic": "记忆"
+      }
+    },
+    {
+      "id": "D02",
+      "text": "小陈的咖啡要双份浓缩，加冰，不放牛奶。",
+      "metadata": {
+        "topic": "记忆"
+      }
+    },
+    {
+      "id": "D03",
+      "text": "寄给小林的样机请送到北门收发室，前台不再代收。",
+      "metadata": {
+        "topic": "记忆"
+      }
+    },
+    {
+      "id": "D04",
+      "text": "小陈下周三在南楼会议室做产品演示。",
+      "metadata": {
+        "topic": "记忆"
+      }
+    },
+    {
+      "id": "D05",
+      "text": "客户端在收到 HTTP 429 后应遵守 Retry-After 指定的等待时间。",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D06",
+      "text": "HTTP 404 indicates that the requested resource was not found.",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D07",
+      "text": "设置 CACHE_TTL 为零可关闭响应缓存。",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D08",
+      "text": "备份数据库前，请暂停写入并检查剩余磁盘空间。",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D09",
+      "text": "Use git switch -c to create a branch and check it out.",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D10",
+      "text": "Git 合并冲突需要手动编辑标记区域，然后暂存文件。",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D11",
+      "text": "订单 QZ-1742 的包裹已抵达成都中转站。",
+      "metadata": {
+        "topic": "售后"
+      }
+    },
+    {
+      "id": "D12",
+      "text": "订单 QZ-1743 的包裹已签收，签收人为门卫。",
+      "metadata": {
+        "topic": "售后"
+      }
+    },
+    {
+      "id": "D13",
+      "text": "退货退款将原路返回，通常需要三至五个工作日。",
+      "metadata": {
+        "topic": "售后"
+      }
+    },
+    {
+      "id": "D14",
+      "text": "发票抬头可在订单详情中修改，开票后需先申请红冲。",
+      "metadata": {
+        "topic": "售后"
+      }
+    },
+    {
+      "id": "D15",
+      "text": "The last airport shuttle departs at 22:30 from platform seven.",
+      "metadata": {
+        "topic": "出行"
+      }
+    },
+    {
+      "id": "D16",
+      "text": "机场行李寄存点位于到达大厅东侧，夜间关闭。",
+      "metadata": {
+        "topic": "出行"
+      }
+    },
+    {
+      "id": "D17",
+      "text": "用 git branch -d 删除已合并的本地分支。",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D18",
+      "text": "重启服务后，缓存中的旧数据将被清除。",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D19",
+      "text": "下周五的设计稿由小林交给小陈审核。",
+      "metadata": {
+        "topic": "记忆"
+      }
+    },
+    {
+      "id": "D20",
+      "text": "错误码 E214 表示磁盘空间不足，清理临时目录后重试。",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D21",
+      "text": "错误码 E241 表示没有文件写入权限。",
+      "metadata": {
+        "topic": "研发"
+      }
+    },
+    {
+      "id": "D22",
+      "text": "乘高铁去机场需在西站换乘地铁二号线。",
+      "metadata": {
+        "topic": "出行"
+      }
+    },
+    {
+      "id": "D23",
+      "text": "国际包裹不可使用到付服务。",
+      "metadata": {
+        "topic": "售后"
+      }
+    },
+    {
+      "id": "D24",
+      "text": "小陈偏好把会议安排在上午，午后专注编程。",
+      "metadata": {
+        "topic": "记忆"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "text": "小林咖啡里放糖吗",
+      "relevant": [
+        "D01"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "What does Chen put in his coffee?",
+      "relevant": [
+        "D02"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "给小林发快递送哪儿",
+      "relevant": [
+        "D03"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "Who is presenting next Wednesday?",
+      "relevant": [
+        "D04"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "HTTP 429 retry delay",
+      "relevant": [
+        "D05"
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "找不到网页对应哪个状态码",
+      "relevant": [
+        "D06"
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "怎么禁用 CACHE_TTL 缓存",
+      "relevant": [
+        "D07"
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "备份之前需要做什么准备",
+      "relevant": [
+        "D08"
+      ]
+    },
+    {
+      "id": "q9",
+      "text": "Git 新建并切换分支",
+      "relevant": [
+        "D09"
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "how to resolve a merge conflict",
+      "relevant": [
+        "D10"
+      ]
+    },
+    {
+      "id": "q11",
+      "text": "QZ-1742",
+      "relevant": [
+        "D11"
+      ]
+    },
+    {
+      "id": "q12",
+      "text": "谁签收了 QZ-1743",
+      "relevant": [
+        "D12"
+      ]
+    },
+    {
+      "id": "q13",
+      "text": "How long will my refund take?",
+      "relevant": [
+        "D13"
+      ]
+    },
+    {
+      "id": "q14",
+      "text": "发票抬头怎么改",
+      "relevant": [
+        "D14"
+      ]
+    },
+    {
+      "id": "q15",
+      "text": "机场大巴末班几点",
+      "relevant": [
+        "D15"
+      ]
+    },
+    {
+      "id": "q16",
+      "text": "Where can I leave luggage at the airport?",
+      "relevant": [
+        "D16"
+      ]
+    },
+    {
+      "id": "q17",
+      "text": "git branch -d",
+      "relevant": [
+        "D17"
+      ]
+    },
+    {
+      "id": "q18",
+      "text": "重启后缓存会怎样",
+      "relevant": [
+        "D18"
+      ]
+    },
+    {
+      "id": "q19",
+      "text": "下周五谁审设计稿",
+      "relevant": [
+        "D19"
+      ]
+    },
+    {
+      "id": "q20",
+      "text": "E214",
+      "relevant": [
+        "D20"
+      ]
+    },
+    {
+      "id": "q21",
+      "text": "E241",
+      "relevant": [
+        "D21"
+      ]
+    },
+    {
+      "id": "q22",
+      "text": "去机场的高铁换地铁在哪一站",
+      "relevant": [
+        "D22"
+      ]
+    },
+    {
+      "id": "q23",
+      "text": "海外快递能不能收件人付费",
+      "relevant": [
+        "D23"
+      ]
+    },
+    {
+      "id": "q24",
+      "text": "When does Chen prefer meetings?",
+      "relevant": [
+        "D24"
+      ]
+    }
+  ]
+}

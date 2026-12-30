@@ -1,0 +1,19 @@
+.DS_Store
+_build/
+target/
+target
+.mooncakes/
+.moonagent/
+__pycache__/
+*.pyc
+# Local verification outputs; release candidates are explicitly reviewed.
+web/engine.wasm
+bench/*.json
+!bench/baseline.json
+!bench/limits.json
+bench/*.worker.tmp
+eval/*-results.json
+eval/*-rankings.jsonl
+release/
+HANDOFF.md
+VALIDATION.md

@@ -1,0 +1,67 @@
+// Generated file, DON'T EDIT IT
+package "sunlight87/moon_hybrid_search"
+
+import {
+  "moonbitlang/core/debug",
+  "sunlight87/moon_hybrid_search/bm25",
+  "sunlight87/moon_hybrid_search/fusion",
+  "sunlight87/moon_hybrid_search/storage",
+  "sunlight87/moon_hybrid_search/vector",
+}
+
+// Values
+pub fn hashed_embedding(String, Int32) -> Array[Double]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Document {
+  id : String
+  text : String
+  vector : Array[Double]
+  metadata : Map[String, String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EngineConfig {
+  dim : Int32?
+  bm25 : @bm25.Bm25Config
+  rrf : @fusion.RrfConfig
+}
+pub fn EngineConfig::default() -> Self
+pub fn EngineConfig::new(dim? : Int32?, bm25? : @bm25.Bm25Config, rrf? : @fusion.RrfConfig) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EngineError {
+  EmptyDocId
+  Vector(@vector.VectorError)
+  Snapshot(@storage.SnapshotError)
+}
+
+pub struct HybridEngine {
+  config : EngineConfig
+  bm25_index : @bm25.Bm25Index
+  vector_index : @vector.VectorIndex
+  metadata_store : Map[String, Map[String, String]]
+}
+pub fn HybridEngine::clear(Self) -> Unit
+pub fn HybridEngine::contains(Self, String) -> Bool
+pub fn HybridEngine::delete_document(Self, String) -> Bool
+pub fn HybridEngine::dimension(Self) -> Int32?
+pub fn HybridEngine::doc_count(Self) -> Int32
+pub fn HybridEngine::export_snapshot(Self) -> @storage.EngineSnapshot
+pub fn HybridEngine::export_snapshot_json(Self, indent? : Int32) -> String
+pub fn HybridEngine::from_snapshot(@storage.EngineSnapshot) -> Result[Self, EngineError]
+pub fn HybridEngine::from_snapshot_json(String) -> Result[Self, EngineError]
+pub fn HybridEngine::get_document(Self, String) -> Document?
+pub fn HybridEngine::new(config? : EngineConfig) -> Self
+pub fn HybridEngine::search(Self, String, Array[Double]?, Int32, filter? : @fusion.MetadataFilter?, rrf? : @fusion.RrfConfig?) -> Result[Array[@fusion.HybridHit], EngineError]
+pub fn HybridEngine::search_bm25(Self, String, Int32, filter? : @fusion.MetadataFilter?) -> Array[@bm25.Bm25Hit]
+pub fn HybridEngine::search_vector(Self, Array[Double], Int32, filter? : @fusion.MetadataFilter?) -> Result[Array[@vector.VectorHit], EngineError]
+pub fn HybridEngine::upsert_document(Self, String, String, Array[Double], metadata? : Map[String, String]) -> Result[Unit, EngineError]
+pub fn HybridEngine::vocab_size(Self) -> Int32
+
+// Type aliases
+
+// Traits

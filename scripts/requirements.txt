@@ -1,0 +1,6 @@
+# Optional model and verification tools only. Tested with CPython 3.12.
+numpy==2.3.5
+onnxruntime==1.20.1
+tokenizers==0.23.1
+playwright==1.60.0
+psutil==7.2.2 # optional snapshot resource guard

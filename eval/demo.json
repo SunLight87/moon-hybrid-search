@@ -1,0 +1,108 @@
+{
+  "documents": [
+    {
+      "id": "D01",
+      "text": "笔记本电脑无法开机时，拔下所有外设，接入电源适配器，长按电源键十秒后重试。",
+      "metadata": {
+        "topic": "设备排障"
+      }
+    },
+    {
+      "id": "D02",
+      "text": "笔记本能开机但屏幕全黑时，可外接显示器检查显示输出。",
+      "metadata": {
+        "topic": "设备排障"
+      }
+    },
+    {
+      "id": "D03",
+      "text": "无线网络频繁断开时，先关闭省电模式，再更新网卡驱动。",
+      "metadata": {
+        "topic": "设备排障"
+      }
+    },
+    {
+      "id": "D04",
+      "text": "忘记登录密码时，在登录页申请重置链接。链接将在十五分钟后失效。",
+      "metadata": {
+        "topic": "账户安全"
+      }
+    },
+    {
+      "id": "D05",
+      "text": "错误码 AUTH-403 表示当前账户缺少访问该项目的权限，请联系项目管理员。",
+      "metadata": {
+        "topic": "账户安全"
+      }
+    },
+    {
+      "id": "D06",
+      "text": "设备遗失后，可在安全中心撤销所有已登录会话。",
+      "metadata": {
+        "topic": "账户安全"
+      }
+    },
+    {
+      "id": "D07",
+      "text": "To persist a local index, export a JSON snapshot and save it to a file. Restore the file when the app restarts.",
+      "metadata": {
+        "topic": "开发手册"
+      }
+    },
+    {
+      "id": "D08",
+      "text": "BM25 根据词频、文档长度和词项稀有度计算关键词相关性。",
+      "metadata": {
+        "topic": "开发手册"
+      }
+    },
+    {
+      "id": "D09",
+      "text": "RRF 根据每条记录在各路结果中的名次融合排序，可以为关键词和向量设置不同权重。",
+      "metadata": {
+        "topic": "开发手册"
+      }
+    },
+    {
+      "id": "D10",
+      "text": "向量维度不一致时，检查文档和查询是否使用了同一版本的嵌入模型。",
+      "metadata": {
+        "topic": "开发手册"
+      }
+    },
+    {
+      "id": "D11",
+      "text": "用户偏好在周二上午安排设计评审，会前一天发送议程。",
+      "metadata": {
+        "topic": "个人记忆"
+      }
+    },
+    {
+      "id": "D12",
+      "text": "上次评审决定先发布离线搜索，再接入可选的在线模型。",
+      "metadata": {
+        "topic": "个人记忆"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "text": "电脑按电源键没反应"
+    },
+    {
+      "text": "AUTH-403 是什么意思？"
+    },
+    {
+      "text": "如何在重启后找回索引？"
+    },
+    {
+      "text": "How do I reset my password?"
+    },
+    {
+      "text": "设计评审通常安排在什么时候？"
+    },
+    {
+      "text": "RRF 如何合并排名？"
+    }
+  ]
+}

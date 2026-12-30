@@ -1,0 +1,39 @@
+// Generated file, DON'T EDIT IT
+package "sunlight87/moon_hybrid_search/bridge"
+
+// Values
+pub fn allocate_input(Int32) -> Int32
+
+pub fn configure() -> Int32
+
+pub fn delete_document() -> Int32
+
+pub fn get() -> Int32
+
+pub fn output_length() -> Int32
+
+pub fn output_pointer() -> Int32
+
+pub fn release_output() -> Unit
+
+pub fn restore() -> Int32
+
+pub fn search() -> Int32
+
+pub fn snapshot() -> Int32
+
+pub fn snapshot_batch() -> Int32
+
+pub fn snapshot_end() -> Unit
+
+pub fn upsert() -> Int32
+
+pub fn upsert_many() -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

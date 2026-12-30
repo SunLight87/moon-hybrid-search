@@ -1,0 +1,16 @@
+import {
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "sunlight87/moon_hybrid_search" @search,
+  "sunlight87/moon_hybrid_search/fusion",
+  "sunlight87/moon_hybrid_search/storage",
+  "sunlight87/moon_hybrid_search/vector",
+}
+
+supported_targets = "wasm"
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "wasm": { "export-memory-name": "memory" } },
+)

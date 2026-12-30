@@ -1,0 +1,54 @@
+// Generated file, DON'T EDIT IT
+package "sunlight87/moon_hybrid_search/vector"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn cosine_similarity(Array[Double], Array[Double]) -> Result[Double, VectorError]
+
+pub fn dot_product(Array[Double], Array[Double]) -> Result[Double, VectorError]
+
+pub fn l2_norm(Array[Double]) -> Double
+
+pub fn normalize(Array[Double]) -> Result[Array[Double], VectorError]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum VectorError {
+  EmptyVector
+  DimensionMismatch(Int32, Int32)
+  ZeroNormVector
+  InvalidNumber
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VectorHit {
+  doc_id : String
+  score : Double
+}
+
+pub struct VectorIndex {
+  mut dim : Int32?
+  fixed_dim : Bool
+  raw_vectors : Map[String, Array[Double]]
+  unit_vectors : Map[String, Array[Double]]
+}
+pub fn VectorIndex::clear(Self) -> Unit
+pub fn VectorIndex::contains(Self, String) -> Bool
+pub fn VectorIndex::dimension(Self) -> Int32?
+pub fn VectorIndex::doc_count(Self) -> Int32
+pub fn VectorIndex::export_vectors(Self) -> Array[(String, Array[Double])]
+pub fn VectorIndex::get_vector(Self, String) -> Array[Double]?
+pub fn VectorIndex::new(dim? : Int32?) -> Self
+pub fn VectorIndex::remove(Self, String) -> Bool
+pub fn VectorIndex::search(Self, Array[Double], Int32) -> Result[Array[VectorHit], VectorError]
+pub fn VectorIndex::search_where(Self, Array[Double], Int32, (String) -> Bool) -> Result[Array[VectorHit], VectorError]
+pub fn VectorIndex::upsert(Self, String, Array[Double]) -> Result[Unit, VectorError]
+
+// Type aliases
+
+// Traits
