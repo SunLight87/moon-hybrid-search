@@ -45,8 +45,8 @@ with tempfile.TemporaryDirectory(prefix='registry-check-',dir=base) as tmp:
     consumer=tmp/'consumer'
     consumer.mkdir()
     (tmp/'moon.work').write_text('members = ["unpacked", "consumer"]\n','utf8')
-    (consumer/'moon.mod').write_text('name = "releasecheck/consumer"\nversion = "0.1.0"\nimport { "sunlight87/moon_hybrid_search@0.1.0" }\n','utf8')
-    (consumer/'moon.pkg').write_text('import { "sunlight87/moon_hybrid_search" @search }\npkgtype(kind: "executable")\n','utf8')
+    (consumer/'moon.mod').write_text('name = "releasecheck/consumer"\nversion = "0.1.0"\nimport { "SunLight87/moon_hybrid_search@0.1.0" }\n','utf8')
+    (consumer/'moon.pkg').write_text('import { "SunLight87/moon_hybrid_search" @search }\npkgtype(kind: "executable")\n','utf8')
     (consumer/'main.mbt').write_text("""
 fn main {
   let engine = @search.HybridEngine::new()

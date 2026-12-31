@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "sunlight87/moon_hybrid_search/fusion"
+package "SunLight87/moon_hybrid_search/fusion"
 
 import {
   "moonbitlang/core/debug",

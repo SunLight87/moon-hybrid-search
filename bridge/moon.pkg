@@ -1,10 +1,10 @@
 import {
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",
-  "sunlight87/moon_hybrid_search" @search,
-  "sunlight87/moon_hybrid_search/fusion",
-  "sunlight87/moon_hybrid_search/storage",
-  "sunlight87/moon_hybrid_search/vector",
+  "SunLight87/moon_hybrid_search" @search,
+  "SunLight87/moon_hybrid_search/fusion",
+  "SunLight87/moon_hybrid_search/storage",
+  "SunLight87/moon_hybrid_search/vector",
 }
 
 supported_targets = "wasm"

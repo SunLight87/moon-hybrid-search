@@ -1,4 +1,4 @@
-name = "sunlight87/moon_hybrid_search"
+name = "SunLight87/moon_hybrid_search"
 
 version = "0.1.0"
 

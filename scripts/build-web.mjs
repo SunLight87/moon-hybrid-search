@@ -25,7 +25,7 @@ const artifact = build.stdout
   .map(line => JSON.parse(line))
   .find(record => record.$message_type === "artifact"
     && record.target_backend === "wasm"
-    && record.package === "sunlight87/moon_hybrid_search/bridge");
+    && record.package === "SunLight87/moon_hybrid_search/bridge");
 if (!artifact) {
   throw new Error("MoonBit did not report the WebAssembly bridge artifact");
 }

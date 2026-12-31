@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "sunlight87/moon_hybrid_search/storage"
+package "SunLight87/moon_hybrid_search/storage"
 
 import {
   "moonbitlang/core/debug",

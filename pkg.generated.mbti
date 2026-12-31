@@ -1,12 +1,12 @@
 // Generated file, DON'T EDIT IT
-package "sunlight87/moon_hybrid_search"
+package "SunLight87/moon_hybrid_search"
 
 import {
+  "SunLight87/moon_hybrid_search/bm25",
+  "SunLight87/moon_hybrid_search/fusion",
+  "SunLight87/moon_hybrid_search/storage",
+  "SunLight87/moon_hybrid_search/vector",
   "moonbitlang/core/debug",
-  "sunlight87/moon_hybrid_search/bm25",
-  "sunlight87/moon_hybrid_search/fusion",
-  "sunlight87/moon_hybrid_search/storage",
-  "sunlight87/moon_hybrid_search/vector",
 }
 
 // Values

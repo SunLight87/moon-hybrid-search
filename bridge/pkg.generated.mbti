@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "sunlight87/moon_hybrid_search/bridge"
+package "SunLight87/moon_hybrid_search/bridge"
 
 // Values
 pub fn allocate_input(Int32) -> Int32

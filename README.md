@@ -17,7 +17,7 @@ A pure MoonBit, zero-dependency embedded hybrid search engine combining **BM25 l
 ## 架构概览
 
 ```text
-sunlight87/moon_hybrid_search
+SunLight87/moon_hybrid_search
 ├── moon_hybrid_search.mbt   # HybridEngine 统一门面 + hashed_embedding 离线演示向量器
 ├── tokenizer/               # 中英文混合分词、归一化、停用词与词频统计
 ├── bm25/                    # Okapi BM25 倒排索引、CRUD 与确定性排序
